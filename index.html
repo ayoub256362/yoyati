@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Angel Yoyati — un jardin pour toi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="fireflies" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-tulip" id="heroTulip">
+    <svg class="bud" viewBox="0 0 60 90" width="60" height="90" aria-hidden="true">
+      <line x1="30" y1="90" x2="30" y2="38" stroke="#4f7a4a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M18 38 Q10 50 22 58" stroke="#4f7a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30" cy="26" rx="13" ry="20" fill="#e8567a"/>
+    </svg>
+    <svg class="bloom-svg" viewBox="0 0 100 150" width="100" height="150" aria-hidden="true">
+      <line x1="50" y1="150" x2="50" y2="65" stroke="#4f7a4a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M50 100 Q25 100 18 78 Q30 88 42 78" stroke="#4f7a4a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M50 65 C22 65,16 32,32 12 C37 2,47 2,50 14 C53 2,63 2,68 12 C84 32,78 65,50 65 Z" fill="#e8567a"/>
+      <path d="M50 65 C40 55,40 25,50 14 C60 25,60 55,50 65 Z" fill="#f2b8c6" opacity=".8"/>
+    </svg>
+  </div>
+  <h1 class="hero-title" id="heroTitle">My Angel Yoyati</h1>
+  <p class="hero-sub" id="heroSub">Un jardin secret, cultivé rien que pour toi.</p>
+  <div class="scroll-cue" id="scrollCue">Descends doucement<span>↓</span></div>
+</section>
+
+<!-- ================= GARDEN ================= -->
+<section class="garden" id="gardenSection">
+  <h2>Cueille ton bouquet</h2>
+  <p class="instruction">Chaque tulipe cache un mot pour toi. Cueille-les toutes, une par une.</p>
+  <div class="counter"><span id="pickedCount">0</span> / 5 cueillies</div>
+
+  <div class="field" id="field">
+    <!-- tulip spots injected by JS -->
+  </div>
+
+  <div class="poem" id="poem">
+    <p class="poem-line" data-line="0">Dans un jardin où le temps s'arrête,</p>
+    <p class="poem-line" data-line="1">chaque tulipe porte un secret :</p>
+    <p class="poem-line" data-line="2">la douceur de ton sourire,</p>
+    <p class="poem-line" data-line="3">la lumière de tes yeux,</p>
+    <p class="poem-line" data-line="4">et mon cœur, tout entier, pour toi.</p>
+  </div>
+
+  <div class="vase-wrap">
+    <div class="vase-flowers" id="vaseFlowers"></div>
+    <div class="vase"></div>
+  </div>
+
+  <button class="open-heart-btn" id="openHeartBtn">Ouvrir mon cœur →</button>
+</section>
+
+<!-- ================= LETTER ================= -->
+<section class="letter-section" id="letterSection">
+  <h2>Une lettre pour toi</h2>
+  <div class="envelope locked" id="envelope">
+    <div class="envelope-body"></div>
+    <div class="envelope-letter">
+      <p>Ma Yoyati,</p>
+      <p>Il existe des jardins qu'on plante avec les mains, et d'autres qu'on plante avec le cœur. Celui-ci est pour toi.</p>
+      <p>Chaque tulipe que tu viens de cueillir porte un peu de ce que tu es pour moi&nbsp;: la douceur de ton rire, la paix de tes bras, la lumière que tu apportes dans mes journées.</p>
+      <p>Tu es mon ange. Ma plus belle fleur, celle qui ne fane jamais dans mon cœur.</p>
+      <p>Je t'aime, aujourd'hui, demain, et pour toujours.</p>
+      <p style="text-align:right; margin-top:1rem;">— Celui qui t'aime</p>
+    </div>
+    <div class="envelope-shadow-fold"></div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-seal">♥</div>
+  </div>
+  <p class="hint" id="envelopeHint">Cueille d'abord toutes les tulipes</p>
+</section>
+
+<!-- ================= FINALE ================= -->
+<section class="finale">
+  <div class="bouquet-final" id="bouquetFinal"></div>
+  <h2>Je t'aime, Yoyati</h2>
+  <p>Fait avec amour, pour la plus belle des fleurs.</p>
+  <button class="replay-btn" id="replayBtn">Refaire le bouquet</button>
+</section>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- fireflies ---------- */
+  var fliesLayer = document.getElementById('fireflies');
+  var flyCount = reduced ? 6 : 22;
+  for(var i=0;i<flyCount;i++){
+    var f = document.createElement('div');
+    f.className = 'firefly';
+    f.style.left = (Math.random()*100)+'vw';
+    f.style.top = (Math.random()*100)+'vh';
+    f.style.animationDelay = (Math.random()*8)+'s';
+    f.style.animationDuration = (6+Math.random()*6)+'s';
+    fliesLayer.appendChild(f);
+  }
+
+  /* ---------- hero bloom ---------- */
+  setTimeout(function(){
+    document.getElementById('heroTulip').classList.add('bloomed');
+    document.getElementById('heroTitle').classList.add('show');
+    document.getElementById('heroSub').classList.add('show');
+    document.getElementById('scrollCue').classList.add('show');
+  }, 400);
+
+  /* ---------- tulip icon markup ---------- */
+  function tulipMarkup(){
+    return '' +
+      '<svg class="bud-icon" viewBox="0 0 60 90"><line x1="30" y1="90" x2="30" y2="40" stroke="#4f7a4a" stroke-width="4" stroke-linecap="round"/><ellipse cx="30" cy="28" rx="12" ry="18" fill="#e8567a"/></svg>' +
+      '<svg class="bloom-icon" viewBox="0 0 60 90"><line x1="30" y1="90" x2="30" y2="38" stroke="#4f7a4a" stroke-width="4" stroke-linecap="round"/><path d="M30 60 Q16 60 12 46 Q20 52 26 46" stroke="#4f7a4a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M30 38 C13 38,9 18,19 7 C22 1,28 1,30 8 C32 1,38 1,41 7 C51 18,47 38,30 38 Z" fill="#e8567a"/><path d="M30 38 C24 32,24 15,30 8 C36 15,36 32,30 38 Z" fill="#f2b8c6" opacity=".8"/></svg>';
+  }
+
+  function miniTulipMarkup(){
+    return '<svg viewBox="0 0 34 90" width="34" height="90"><line x1="17" y1="90" x2="17" y2="42" stroke="#4f7a4a" stroke-width="3" stroke-linecap="round"/><path d="M17 42 C6 42,3 24,11 14 C13 9,18 9,17 15 C16 9,21 9,23 14 C31 24,28 42,17 42 Z" fill="#e8567a"/><path d="M17 42 C12 36,12 20,17 15 C22 20,22 36,17 42 Z" fill="#f2b8c6" opacity=".85"/></svg>';
+  }
+
+  /* ---------- build garden field ---------- */
+  var field = document.getElementById('field');
+  var positions = [8, 27, 46, 65, 84]; // percent left
+  var total = positions.length;
+  var pickedSoFar = 0;
+
+  positions.forEach(function(pos, idx){
+    var btn = document.createElement('button');
+    btn.className = 'tulip-spot';
+    btn.style.left = pos + '%';
+    btn.setAttribute('aria-label', 'Cueillir une tulipe');
+    btn.dataset.index = idx;
+    btn.innerHTML = tulipMarkup();
+    field.appendChild(btn);
+    btn.addEventListener('click', function(){ pickTulip(btn, idx); });
+  });
+
+  var poemLines = document.querySelectorAll('.poem-line');
+  var counterEl = document.getElementById('pickedCount');
+  var vaseFlowers = document.getElementById('vaseFlowers');
+  var openHeartBtn = document.getElementById('openHeartBtn');
+  var envelope = document.getElementById('envelope');
+  var envelopeHint = document.getElementById('envelopeHint');
+
+  var vaseSpots = [10, 45, 80, 30, 60]; // px-ish percent positions inside vase-flowers width 160
+
+  function pickTulip(btn, idx){
+    if(btn.classList.contains('picked')) return;
+    btn.classList.add('picked');
+    pickedSoFar++;
+    counterEl.textContent = pickedSoFar;
+
+    if(poemLines[idx]) poemLines[idx].classList.add('show');
+
+    if(reduced){
+      addTulipToVase(idx);
+    } else {
+      setTimeout(function(){ flyToVase(btn, idx); }, 550);
+    }
+
+    if(pickedSoFar === total){
+      setTimeout(function(){
+        openHeartBtn.classList.add('ready');
+      }, 900);
+    }
+  }
+
+  function flyToVase(btn, idx){
+    var bloom = btn.querySelector('.bloom-icon');
+    var rect = bloom.getBoundingClientRect();
+    var vaseRect = vaseFlowers.getBoundingClientRect();
+    var clone = bloom.cloneNode(true);
+    clone.classList.add('flying-tulip');
+    clone.style.left = rect.left + 'px';
+    clone.style.top = rect.top + 'px';
+    clone.style.width = rect.width + 'px';
+    clone.style.height = rect.height + 'px';
+    clone.style.margin = '0';
+    document.body.appendChild(clone);
+
+    var targetX = vaseRect.left + (vaseSpots[idx % vaseSpots.length]/100)*vaseRect.width;
+    var targetY = vaseRect.top + vaseRect.height*0.3;
+    var dx = targetX - rect.left;
+    var dy = targetY - rect.top;
+
+    requestAnimationFrame(function(){
+      clone.style.transition = 'transform 0.9s cubic-bezier(.4,0,.2,1), opacity 0.9s ease';
+      clone.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(0.55) rotate(12deg)';
+      clone.style.opacity = '0.4';
+    });
+
+    setTimeout(function(){
+      clone.remove();
+      addTulipToVase(idx);
+    }, 900);
+  }
+
+  function addTulipToVase(idx){
+    var mini = document.createElement('div');
+    mini.className = 'mini-tulip';
+    mini.style.left = vaseSpots[idx % vaseSpots.length] + '%';
+    mini.style.transform = 'translateY(10px) scale(.6) rotate(' + (Math.random()*20-10) + 'deg)';
+    mini.innerHTML = miniTulipMarkup();
+    vaseFlowers.appendChild(mini);
+    requestAnimationFrame(function(){
+      mini.classList.add('in');
+      mini.style.transform = 'translateY(0) scale(1) rotate(' + (Math.random()*16-8) + 'deg)';
+    });
+  }
+
+  /* ---------- open heart -> unlock envelope + scroll ---------- */
+  openHeartBtn.addEventListener('click', function(){
+    envelope.classList.remove('locked');
+    envelopeHint.textContent = 'Clique sur l\'enveloppe';
+    document.getElementById('letterSection').scrollIntoView({behavior:'smooth'});
+  });
+
+  /* ---------- envelope open ---------- */
+  envelope.addEventListener('click', function(){
+    if(envelope.classList.contains('locked')) return;
+    if(envelope.classList.contains('open')) return;
+    envelope.classList.add('open');
+    envelopeHint.textContent = '';
+    if(!reduced) spawnPetals();
+  });
+
+  function spawnPetals(){
+    var count = 24;
+    for(var i=0;i<count;i++){
+      (function(){
+        var p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random()*100) + 'vw';
+        p.style.animationDuration = (2.5 + Math.random()*2.5) + 's';
+        p.style.animationDelay = (Math.random()*1.2) + 's';
+        p.style.background = Math.random() > 0.5 ? '#f2b8c6' : '#e8567a';
+        document.body.appendChild(p);
+        p.addEventListener('animationend', function(){ p.remove(); });
+      })();
+    }
+  }
+
+  /* ---------- finale bouquet (static decorative) ---------- */
+  var bouquetFinal = document.getElementById('bouquetFinal');
+  var finalPositions = [20, 75, 130, 50, 100];
+  finalPositions.forEach(function(x, i){
+    var wrap = document.createElement('div');
+    wrap.style.position = 'absolute';
+    wrap.style.left = x + 'px';
+    wrap.style.bottom = '0';
+    wrap.style.width = '46px';
+    wrap.style.transform = 'rotate(' + (Math.random()*16-8) + 'deg)';
+    wrap.innerHTML = '<svg viewBox="0 0 60 130" width="46" height="105"><line x1="30" y1="130" x2="30" y2="55" stroke="#4f7a4a" stroke-width="4" stroke-linecap="round"/><path d="M30 55 C15 55,10 30,20 15 C24 6,32 6,30 16 C28 6,36 6,40 15 C50 30,45 55,30 55 Z" fill="#e8567a"/><path d="M30 55 C22 47,22 25,30 16 C38 25,38 47,30 55 Z" fill="#f2b8c6" opacity=".85"/></svg>';
+    bouquetFinal.appendChild(wrap);
+  });
+  var vaseBase = document.createElement('div');
+  vaseBase.style.position = 'absolute';
+  vaseBase.style.left = '50%';
+  vaseBase.style.bottom = '0';
+  vaseBase.style.transform = 'translateX(-50%)';
+  vaseBase.style.width = '110px';
+  vaseBase.style.height = '50px';
+  vaseBase.style.background = 'linear-gradient(180deg, #e8567a 0%, #a83955 100%)';
+  vaseBase.style.borderRadius = '0 0 30px 30px';
+  vaseBase.style.zIndex = '-1';
+  bouquetFinal.style.zIndex = '0';
+  bouquetFinal.insertBefore(vaseBase, bouquetFinal.firstChild);
+
+  /* ---------- replay ---------- */
+  document.getElementById('replayBtn').addEventListener('click', function(){
+    document.querySelectorAll('.tulip-spot').forEach(function(b){ b.classList.remove('picked'); });
+    poemLines.forEach(function(l){ l.classList.remove('show'); });
+    vaseFlowers.innerHTML = '';
+    pickedSoFar = 0;
+    counterEl.textContent = '0';
+    openHeartBtn.classList.remove('ready');
+    envelope.classList.add('locked');
+    envelope.classList.remove('open');
+    envelopeHint.textContent = 'Cueille d\'abord toutes les tulipes';
+    document.getElementById('gardenSection').scrollIntoView({behavior:'smooth'});
+  });
+})();
+</script>
+
+</body>
+</html>
